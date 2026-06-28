@@ -142,56 +142,6 @@ The application includes:
 - Prediction History
 - Download Email Option
 
----
-
-# 📁 Project Structure
-
-```
-AI_Email_Classification_Project/
-
-│
-├── data/
-│   └── Email_clean_data.csv
-│
-├── EmailApplication.py
-├── main.py
-├── email_classifier.pkl
-├── tfidf_vectorizer.pkl
-├── requirements.txt
-├── README.md
-└── screenshots/
-```
-
----
-
-# ▶️ Installation
-
-Clone the repository
-
-```bash
-git clone https://github.com/yourusername/AI_Email_Classification_Project.git
-```
-
-Move into the project
-
-```bash
-cd AI_Email_Classification_Project
-```
-
-Install required libraries
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application
-
-```bash
-streamlit run EmailApplication.py
-```
-
----
-
 # 📈 Machine Learning Pipeline
 
 - Data Cleaning
@@ -225,8 +175,3 @@ B.Sc. (Hons.) Data Science & Artificial Intelligence
 
 Indian Institute of Technology Guwahati
 
----
-
-# ⭐ If you like this project
-
-Please consider giving this repository a ⭐ on GitHub.
