@@ -8,17 +8,11 @@ import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-# -----------------------------------------------------
-# DOWNLOAD NLTK
-# -----------------------------------------------------
 
 nltk.download("stopwords")
 nltk.download("wordnet")
 nltk.download("omw-1.4")
 
-# -----------------------------------------------------
-# PAGE CONFIG
-# -----------------------------------------------------
 
 st.set_page_config(
     page_title="AI Powered Email Classification Portal",
@@ -27,9 +21,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# -----------------------------------------------------
-# CUSTOM CSS
-# -----------------------------------------------------
 
 st.markdown("""
 
@@ -121,9 +112,6 @@ color:gray;
 
 """,unsafe_allow_html=True)
 
-# -----------------------------------------------------
-# HEADER
-# -----------------------------------------------------
 
 st.markdown("""
 
@@ -137,9 +125,7 @@ st.markdown("""
 
 """,unsafe_allow_html=True)
 
-# -----------------------------------------------------
-# SIDEBAR
-# -----------------------------------------------------
+
 
 st.sidebar.image(
 "https://img.icons8.com/fluency/96/artificial-intelligence.png",
@@ -183,9 +169,6 @@ OR
 st.sidebar.markdown("---")
 
 
-# ==========================================================
-# LOAD DATASET & MODEL
-# ==========================================================
 
 @st.cache_resource
 def load_model():
@@ -202,9 +185,6 @@ def load_dataset():
 model, vectorizer = load_model()
 df = load_dataset()
 
-# ==========================================================
-# NLP PREPROCESSING
-# ==========================================================
 
 lemmatizer = WordNetLemmatizer()
 stop_words = set(stopwords.words("english"))
@@ -235,9 +215,6 @@ def clean_text(text):
     return " ".join(cleaned)
 
 
-# ==========================================================
-# SESSION STATE
-# ==========================================================
 
 if "selected_email" not in st.session_state:
     st.session_state.selected_email = None
@@ -245,9 +222,6 @@ if "selected_email" not in st.session_state:
 if "prediction_history" not in st.session_state:
     st.session_state.prediction_history = []
 
-# ==========================================================
-# HOME PAGE
-# ==========================================================
 
 if page == "🏠 Home":
 
@@ -264,9 +238,6 @@ Use the navigation panel on the left to begin classifying emails.
 """
     )
 
-# ==========================================================
-# ABOUT PAGE
-# ==========================================================
 
 elif page == "ℹ About":
 
@@ -286,9 +257,6 @@ can automatically classify emails into predefined categories.
 
 """)
 
-# ==========================================================
-# PREDICTION HISTORY PAGE
-# ==========================================================
 
 elif page == "📜 Prediction History":
 
@@ -307,9 +275,7 @@ elif page == "📜 Prediction History":
             use_container_width=True
         )
 
-# ==========================================================
-# EMAIL CLASSIFIER PAGE
-# ==========================================================
+
 
 elif page=="📧 Email Classifier":
 
@@ -332,9 +298,6 @@ elif page=="📧 Email Classifier":
     )
 
 
-    # ==========================================================
-    # RANDOM EMAIL
-    # ==========================================================
 
     if mode == "🎲 Random Email":
 
@@ -344,9 +307,7 @@ elif page=="📧 Email Classifier":
 
             st.session_state.selected_email = df.iloc[random_index]
 
-    # ==========================================================
-    # SELECT EMAIL
-    # ==========================================================
+   
 
     else:
 
@@ -387,9 +348,7 @@ elif page=="📧 Email Classifier":
                 filtered_df["Subject"] == subject
             ].iloc[0]
 
-    # ==========================================================
-    # DISPLAY EMAIL
-    # ==========================================================
+   
 
     if st.session_state.selected_email is not None:
 
@@ -426,9 +385,6 @@ elif page=="📧 Email Classifier":
         st.markdown("---")
         
 
-        # ==========================================================
-        # PREDICT BUTTON
-        # ==========================================================
 
         if st.button("🚀 Predict Email Category", use_container_width=True):
 
@@ -440,7 +396,7 @@ elif page=="📧 Email Classifier":
 
             prediction = model.predict(vector)[0]
 
-            # Confidence (if supported)
+            
             confidence = None
 
             try:
@@ -448,7 +404,7 @@ elif page=="📧 Email Classifier":
             except:
                 confidence = None
 
-            # Icons
+            
             icons = {
 
                 "Business":"💼",
@@ -505,7 +461,7 @@ elif page=="📧 Email Classifier":
 
                 st.error("❌ Incorrect Prediction")
 
-            # Save History
+            
 
             st.session_state.prediction_history.append({
 
@@ -518,10 +474,7 @@ elif page=="📧 Email Classifier":
             })
 
 
-            # ============================================
-            # SHOW EMAIL DETAILS
-            # ============================================
-
+        
             with st.expander("📄 View Complete Email"):
 
                 st.write("### Subject")
@@ -533,9 +486,6 @@ elif page=="📧 Email Classifier":
                 st.write(email["Mail-Body"])
 
 
-            # ============================================
-            # DOWNLOAD EMAIL
-            # ============================================
 
             st.download_button(
 
@@ -552,9 +502,6 @@ elif page=="📧 Email Classifier":
             )
 
 
-            # ============================================
-            # CLEAR EMAIL
-            # ============================================
 
             if st.button("🗑️ Clear Email", use_container_width=True):
 

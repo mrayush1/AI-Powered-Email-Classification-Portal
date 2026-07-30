@@ -1,12 +1,3 @@
-# ============================================================
-# AI EMAIL CLASSIFICATION PROJECT
-# Author: Ayush Dixit
-# Bundle 1 - Load Dataset
-# ============================================================
-
-# ==========================
-# IMPORT LIBRARIES
-# ==========================
 
 import pandas as pd
 import numpy as np
@@ -32,20 +23,14 @@ from sklearn.metrics import confusion_matrix
 
 import joblib
 
-# Download required NLTK resources (only first time)
+
 nltk.download("stopwords")
 nltk.download("wordnet")
 nltk.download("omw-1.4")
 
-# ==========================
-# LOAD DATASET
-# ==========================
 
 df = pd.read_csv("data/Email_clean_data.csv")
 
-# ==========================
-# DATASET INFORMATION
-# ==========================
 
 print("=" * 60)
 print("DATASET SHAPE")
@@ -73,9 +58,6 @@ print("CATEGORY DISTRIBUTION")
 print("=" * 60)
 print(df["Category"].value_counts())
 
-# ==========================
-# CREATE EMAIL TEXT
-# ==========================
 
 df["Email_Text"] = (
     df["Subject"].fillna("") +
@@ -91,9 +73,7 @@ print("=" * 60)
 
 print(df[["Email_Text", "Category"]].head())
 
-# ==========================
-# FEATURES AND LABELS
-# ==========================
+
 
 X = df["Email_Text"]
 y = df["Category"]
@@ -114,9 +94,6 @@ print("=" * 60)
 
 print(y.iloc[0])
 
-# ============================================================
-# TEXT PREPROCESSING
-# ============================================================
 
 lemmatizer = WordNetLemmatizer()
 stop_words = set(stopwords.words("english"))
@@ -154,7 +131,7 @@ def clean_text(text):
 
     return " ".join(cleaned_words)
 
-# Apply preprocessing
+
 
 X = X.apply(clean_text)
 
@@ -166,27 +143,22 @@ print("=" * 60)
 
 print(X.iloc[0])
 
-# ============================================================
-# TF-IDF FEATURE EXTRACTION
-# ============================================================
+
 
 print("\n")
 print("=" * 60)
 print("TF-IDF VECTORIZATION")
 print("=" * 60)
 
-# Create TF-IDF Vectorizer
+
 vectorizer = TfidfVectorizer(max_features=5000)
 
-# Convert text into numbers
+
 X = vectorizer.fit_transform(X)
 
 print("Shape after TF-IDF:")
 print(X.shape)
 
-# ============================================================
-# TRAIN TEST SPLIT
-# ============================================================
 
 print("\n")
 print("=" * 60)
@@ -208,18 +180,12 @@ print("\n")
 print("X_train Shape :", X_train.shape)
 print("X_test Shape  :", X_test.shape)
 
-# ============================================================
-# TRAINING MACHINE LEARNING MODELS
-# ============================================================
 
 print("\n")
 print("=" * 60)
 print("MODEL TRAINING")
 print("=" * 60)
 
-# ============================================================
-# 1. NAIVE BAYES
-# ============================================================
 
 nb_model = MultinomialNB()
 
@@ -232,10 +198,6 @@ nb_accuracy = accuracy_score(y_test, nb_prediction)
 print("Naive Bayes Accuracy :", round(nb_accuracy * 100, 2), "%")
 
 
-# ============================================================
-# 2. LOGISTIC REGRESSION
-# ============================================================
-
 lr_model = LogisticRegression(max_iter=1000)
 
 lr_model.fit(X_train, y_train)
@@ -247,10 +209,6 @@ lr_accuracy = accuracy_score(y_test, lr_prediction)
 print("Logistic Regression Accuracy :", round(lr_accuracy * 100, 2), "%")
 
 
-# ============================================================
-# 3. LINEAR SVM
-# ============================================================
-
 svm_model = LinearSVC()
 
 svm_model.fit(X_train, y_train)
@@ -261,9 +219,6 @@ svm_accuracy = accuracy_score(y_test, svm_prediction)
 
 print("Linear SVM Accuracy :", round(svm_accuracy * 100, 2), "%")
 
-# ============================================================
-# MODEL EVALUATION
-# ============================================================
 
 print("\n")
 print("=" * 60)
@@ -274,9 +229,7 @@ print(f"Naive Bayes Accuracy        : {nb_accuracy*100:.2f}%")
 print(f"Logistic Regression Accuracy: {lr_accuracy*100:.2f}%")
 print(f"Linear SVM Accuracy         : {svm_accuracy*100:.2f}%")
 
-# ============================================================
-# FIND BEST MODEL
-# ============================================================
+
 
 accuracy_dict = {
     "Naive Bayes": nb_accuracy,
@@ -293,9 +246,7 @@ print("=" * 60)
 
 print(best_model_name)
 
-# ============================================================
-# SAVE BEST MODEL
-# ============================================================
+
 
 if best_model_name == "Naive Bayes":
     best_model = nb_model
@@ -313,9 +264,6 @@ print("\n")
 print("Best model saved successfully.")
 print("TF-IDF Vectorizer saved successfully.")
 
-# ============================================================
-# CLASSIFICATION REPORT
-# ============================================================
 
 print("\n")
 print("=" * 60)
@@ -326,9 +274,6 @@ prediction = best_model.predict(X_test)
 
 print(classification_report(y_test, prediction))
 
-# ============================================================
-# CONFUSION MATRIX
-# ============================================================
 
 print("\n")
 print("=" * 60)
